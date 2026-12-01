@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유영빈의 AI 소프트웨어 용어 암기 노트</title>
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --card-bg: #ffffff;
+      --primary: #4f46e5;
+      --primary-light: #e0e7ff;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header & Profile */
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #0ea5e9 100%);
+      color: white;
+      padding: 2.5rem 1.5rem 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .badge-top {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .profile-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+      font-size: 0.95rem;
+      max-width: 800px;
+    }
+
+    .profile-item span {
+      opacity: 0.8;
+      margin-right: 0.35rem;
+    }
+
+    .placeholder-bracket {
+      background: rgba(254, 240, 138, 0.25);
+      color: #fef08a;
+      padding: 0.1rem 0.4rem;
+      border-radius: 6px;
+      font-weight: 700;
+      border: 1px dashed #fef08a;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: -2rem auto 3rem;
+      padding: 0 1.2rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Character Mascot Banner */
+    .mascot-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .mascot-avatar {
+      flex-shrink: 0;
+      width: 110px;
+      height: 110px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--primary);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .mascot-avatar:hover {
+      transform: scale(1.06) rotate(-3deg);
+    }
+
+    .mascot-speech {
+      flex: 1;
+    }
+
+    .mascot-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .mascot-tag {
+      font-size: 0.75rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .speech-bubble {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.2rem;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .mascot-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-small:hover {
+      background: #4338ca;
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* Exam Schedule Notice */
+    .exam-board {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .exam-board-title {
+      font-weight: 800;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .exam-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .exam-chip {
+      background: white;
+      border: 1px dashed #f59e0b;
+      color: #92400e;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Controls: Search & Filter & Mode */
+    .controls-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: white;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .mode-btn {
+      padding: 0.7rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--text-main);
+      color: white;
+      border-color: var(--text-main);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: white;
+      padding: 1rem 1.3rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Word Grid */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .word-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .word-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .word-card.memorized {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .cat-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .check-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-sub);
+      transition: all 0.2s;
+    }
+
+    .word-card.memorized .check-btn {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .term-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .term-en {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 0.9rem;
+      font-weight: 500;
+    }
+
+    .term-body {
+      transition: filter 0.2s;
+    }
+
+    .blind-mode .term-body {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .blind-mode .word-card:hover .term-body,
+    .blind-mode .word-card.revealed .term-body {
+      filter: none;
+    }
+
+    .easy-desc {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .mnemonic-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .mnemonic-box strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.82rem;
+    }
+
+    /* Quiz Modal / Section */
+    .quiz-container {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-container.active {
+      display: block;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1rem 0 1.5rem;
+      padding: 1.2rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border-left: 4px solid var(--secondary);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .quiz-opt {
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: white;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .quiz-opt.correct {
+      background: #d1fae5;
+      border-color: var(--success);
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      font-weight: 700;
+      min-height: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+
+    @media (max-width: 640px) {
+      .mascot-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .speech-bubble {
+        border-left: none;
+        border-top: 4px solid var(--primary);
+        border-radius: 0 0 12px 12px;
+      }
+      .mascot-actions {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Personal Info -->
+  <header>
+    <div class="header-container">
+      <div class="badge-top">AI SOFTWARE DEPARTMENT STUDY HUB</div>
+      <h1>유영빈의 AI 소프트웨어 필수 용어 암기소</h1>
+      <div class="profile-box">
+        <div class="profile-item"><span>이름:</span><strong>유영빈</strong></div>
+        <div class="profile-item"><span>학교/전공:</span><strong>[학교명 입력] AI소프트웨어학과</strong></div>
+        <div class="profile-item"><span>학년/학번:</span><strong>[학년/학번 입력]</strong></div>
+        <div class="profile-item"><span>목표 자격증:</span><strong>[목표 자격증 입력]</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Character Mascot Section -->
+    <section class="mascot-card">
+      <div class="mascot-avatar" onclick="changeMascotTip()" title="클릭하면 에이봇이 암기 팁을 알려줘요!">
+        <!-- Custom SVG Character: 에이봇 (A-Bot) -->
+        <svg width="86" height="86" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Antenna -->
+          <line x1="60" y1="12" x2="60" y2="28" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="10" r="6" fill="#F59E0B"/>
+          <!-- Ears -->
+          <rect x="14" y="48" width="10" height="24" rx="5" fill="#0EA5E9"/>
+          <rect x="96" y="48" width="10" height="24" rx="5" fill="#0EA5E9"/>
+          <!-- Head -->
+          <rect x="22" y="28" width="76" height="64" rx="22" fill="#FFFFFF" stroke="#4F46E5" stroke-width="5"/>
+          <!-- Screen Face -->
+          <rect x="32" y="38" width="56" height="40" rx="12" fill="#1E293B"/>
+          <!-- Eyes -->
+          <circle cx="47" cy="54" r="5" fill="#38BDF8"/>
+          <circle cx="73" cy="54" r="5" fill="#38BDF8"/>
+          <circle cx="48.5" cy="52.5" r="1.8" fill="#FFFFFF"/>
+          <circle cx="74.5" cy="52.5" r="1.8" fill="#FFFFFF"/>
+          <!-- Cheeks -->
+          <ellipse cx="41" cy="63" rx="4" ry="2.5" fill="#F472B6" opacity="0.8"/>
+          <ellipse cx="79" cy="63" rx="4" ry="2.5" fill="#F472B6" opacity="0.8"/>
+          <!-- Smile -->
+          <path d="M53 63Q60 70 67 63" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Body Collar -->
+          <path d="M40 94H80L86 112H34L40 94Z" fill="#4F46E5"/>
+          <circle cx="60" cy="103" r="4" fill="#F59E0B"/>
+        </svg>
+      </div>
+      <div class="mascot-speech">
+        <div class="mascot-name">
+          AI 학습 파트너 '에이봇(A-Bot)'
+          <span class="mascot-tag">암기 도우미 캐릭터</span>
+        </div>
+        <div class="speech-bubble" id="mascotText">
+          안녕 영빈아! AI소프트웨어학과 필수 용어들을 헷갈리지 않게 비유랑 암기 공식으로 정리해 뒀어. 오늘도 하나씩 정복해 보자!
+        </div>
+        <div class="mascot-actions">
+          <button class="btn-small" onclick="changeMascotTip()">다른 응원 & 암기 팁 듣기</button>
+          <button class="btn-small btn-outline" onclick="pickRandomWord()">오늘의 랜덤 단어 뽑기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Required Exam Bracket Section -->
+    <section class="exam-board">
+      <div class="exam-board-title">
+        📌 꼭 챙겨야 할 필수 시험 & 일정 (직접 채워 넣기)
+      </div>
+      <div class="exam-list">
+        <div class="exam-chip">[필수 시험 1: 예) 정보처리산업기사 / 기사]</div>
+        <div class="exam-chip">[필수 시험 2: 예) AICE / SQLD]</div>
+        <div class="exam-chip">[필수 시험 3: 예) 전공 중간/기말고사 과목]</div>
+        <div class="exam-chip">[시험 날짜: 2026년 __월 __일]</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <div class="top-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="용어, 영어 약자, 쉬운 설명으로 검색해 보세요 (예: 오버피팅, API, CNN)..." oninput="renderWords()" />
+        <div class="mode-buttons">
+          <button class="mode-btn active" id="btnStudyMode" onclick="setMode('study')">📖 카드 학습</button>
+          <button class="mode-btn" id="btnBlindMode" onclick="setMode('blind')">🙈 뜻 가리기 암기</button>
+          <button class="mode-btn" id="btnQuizMode" onclick="setMode('quiz')">🎯 미니 퀴즈</button>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" onclick="filterCategory('ALL', this)">전체 보기</button>
+        <button class="tab-btn" onclick="filterCategory('머신러닝/딥러닝', this)">머신러닝/딥러닝</button>
+        <button class="tab-btn" onclick="filterCategory('자료구조/알고리즘', this)">자료구조/알고리즘</button>
+        <button class="tab-btn" onclick="filterCategory('소프트웨어공학/웹', this)">소프트웨어공학/웹</button>
+        <button class="tab-btn" onclick="filterCategory('데이터베이스/네트워크', this)">데이터베이스/네트워크</button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="progressWrap">
+      <span class="progress-text">암기 완료율</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-text" id="progressCount">0 / 0 완료</span>
+    </div>
+
+    <!-- Word Cards Grid -->
+    <section class="word-grid" id="wordGrid"></section>
+
+    <!-- Quiz View -->
+    <section class="quiz-container" id="quizContainer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="cat-badge" id="quizCategory">카테고리</span>
+        <span style="font-weight:700; color:var(--primary);" id="quizScore">점수: 0점</span>
+      </div>
+      <div class="quiz-question" id="quizQuestion">문제가 여기에 표시됩니다.</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div style="margin-top:1.2rem; text-align:right;">
+        <button class="btn-small" onclick="nextQuiz()">다음 문제 풀기 →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>유영빈</strong>의 AI소프트웨어학과 학습 아카이브 | 에이봇(A-Bot)과 함께하는 전공 용어 마스터</p>
+    <p style="margin-top:0.3rem; font-size:0.8rem;">[학과 동아리 / 깃허브 주소 / 이메일 등 추가 정보 입력란]</p>
+  </footer>
+
+  <script>
+    // AI소프트웨어학과 필수 용어 데이터
+    const wordsData = [
+      {
+        id: 1,
+        category: "머신러닝/딥러닝",
+        term: "과적합 (Overfitting)",
+        en: "Overfitting",
+        desc: "모델이 학습 데이터만 너무 달달 외워서, 정작 새로운 실전 데이터(시험 문제)를 만나면 제대로 예측하지 못하는 현상.",
+        mnemonic: "기출문제 답만 번호로 외워서 숫자 조금만 바뀐 수능 문제를 다 틀리는 상태! (해결책: 드롭아웃, 데이터 증강)"
+      },
+      {
+        id: 2,
+        category: "머신러닝/딥러닝",
+        term: "경사하강법 (Gradient Descent)",
+        en: "Gradient Descent",
+        desc: "오차(Loss)를 최소화하기 위해 기울기(미분값)가 낮아지는 방향으로 가중치를 조금씩 업데이트해 나가는 최적화 알고리즘.",
+        mnemonic: "안대를 쓰고 산 정상에서 가장 낮은 골짜기(오차 0)를 찾아 발끝 경사를 느끼며 한 걸음씩 내려가는 방법!"
+      },
+      {
+        id: 3,
+        category: "머신러닝/딥러닝",
+        term: "역전파 (Backpropagation)",
+        en: "Backpropagation",
+        desc: "출력층에서 발생한 오차를 입력층 방향으로 거꾸로 전달하면서 각 층의 가중치를 수정하는 신경망 학습 핵심 원리.",
+        mnemonic: "시험을 망친 뒤(출력 오차), 채점 결과부터 거꾸로 되짚어보며 어느 단원(가중치) 공부가 부족했는지 반성하는 과정!"
+      },
+      {
+        id: 4,
+        category: "머신러닝/딥러닝",
+        term: "CNN (합성곱 신경망)",
+        en: "Convolutional Neural Network",
+        desc: "이미지의 공간적 특징(선, 모서리, 형태)을 필터(커널)로 추출해 인식하는 이미지 처리 특화 딥러닝 모델.",
+        mnemonic: "돋보기(필터)를 사진 위에서 한 칸씩 스캔하며 눈, 코, 입 특징을 찾아내는 이미지 전문 AI!"
+      },
+      {
+        id: 5,
+        category: "머신러닝/딥러닝",
+        term: "트랜스포머 (Transformer)",
+        en: "Transformer & Self-Attention",
+        desc: "문장 내 단어들 간의 관계(중요도)를 한 번에 계산하는 '어텐션(Attention)' 메커니즘 기반의 모델로, GPT 등 LLM의 핵심 구조.",
+        mnemonic: "순서대로 읽지 않고 문장 전체를 한눈에 보면서 '이 단어가 어떤 단어랑 제일 관련 깊지?' 집중(Attention)하는 천재 독서가!"
+      },
+      {
+        id: 6,
+        category: "자료구조/알고리즘",
+        term: "스택 (Stack) vs 큐 (Queue)",
+        en: "LIFO vs FIFO",
+        desc: "스택은 나중에 들어간 데이터가 먼저 나오는 구조(LIFO), 큐는 먼저 들어간 데이터가 먼저 나오는 구조(FIFO).",
+        mnemonic: "스택 = 프링글스 통(위에서 넣고 위에서 꺼냄) / 큐 = 맛집 대기줄(먼저 줄 선 사람이 먼저 입장)!"
+      },
+      {
+        id: 7,
+        category: "자료구조/알고리즘",
+        term: "시간 복잡도 (Big-O 표기법)",
+        en: "Time Complexity / Big-O",
+        desc: "입력 데이터의 크기(N)가 커질 때 알고리즘의 실행 시간이 얼마나 빠르게 증가하는지 최악의 경우를 기준으로 나타낸 지표.",
+        mnemonic: "빠른 순서 암기 공식: O(1) < O(log N) < O(N) < O(N log N) < O(N²) < O(2ⁿ) — '상·로·선·선로·제·지'!"
+      },
+      {
+        id: 8,
+        category: "자료구조/알고리즘",
+        term: "동적 프로그래밍 (DP)",
+        en: "Dynamic Programming",
+        desc: "큰 문제를 작은 하위 문제로 나누어 풀되, 이미 계산한 결과는 메모리에 저장(메모이제이션)해 중복 계산을 피하는 기법.",
+        mnemonic: "한 번 계산한 복잡한 수학 공식 답을 포스트잇에 적어두고, 다음에 또 나오면 다시 안 풀고 그대로 베껴 쓰는 꼼수!"
+      },
+      {
+        id: 9,
+        category: "소프트웨어공학/웹",
+        term: "API & RESTful API",
+        en: "Application Programming Interface",
+        desc: "서로 다른 프로그램이 데이터를 주고받을 수 있도록 정해둔 약속(창구). HTTP 메서드(GET, POST, PUT, DELETE)를 활용.",
+        mnemonic: "손님(프론트엔드)과 주방(백엔드) 사이에서 주문을 받고 음식을 가져다주는 식당 웨이터!"
+      },
+      {
+        id: 10,
+        category: "소프트웨어공학/웹",
+        term: "객체지향 4대 특징",
+        en: "OOP: Abstraction, Encapsulation, Inheritance, Polymorphism",
+        desc: "소프트웨어를 부품(객체) 단위로 조립해 개발하는 패러다임의 4가지 핵심 원칙: 추상화, 캡슐화, 상속, 다형성.",
+        mnemonic: "앞글자 암기: '추·캡·상·다'! (추상화=핵심만 뽑기, 캡슐화=알약처럼 정보 숨기기, 상속=부모 기능 물려받기, 다형성=같은 이름 다른 동작)"
+      },
+      {
+        id: 11,
+        category: "데이터베이스/네트워크",
+        term: "정규화 (Normalization)",
+        en: "Database Normalization",
+        desc: "데이터베이스에서 데이터 중복을 줄이고 이상 현상(삽입·삭제·갱신 이상)을 방지하기 위해 테이블을 구조적으로 나누는 과정.",
+        mnemonic: "암기 주문: '도·부·이·결·다·조' (1정규형: 원자값, 2정규형: 부분함수종속 제거, 3정규형: 이행함수종속 제거)!"
+      },
+      {
+        id: 12,
+        category: "데이터베이스/네트워크",
+        term: "TCP vs UDP",
+        en: "Transport Layer Protocols",
+        desc: "TCP는 연결 지향형으로 데이터 전달을 100% 보장(신뢰성)하고, UDP는 비연결형으로 확인 절차 없이 빠르게 전송(속도).",
+        mnemonic: "TCP = 등기우편(받았는지 확인 도장 꾹! 파일 전송) / UDP = 일반 엽서(도착 확인 안 하고 마구 보냄! 실시간 스트리밍·게임)"
+      }
+    ];
+
+    const mascotTips = [
+      "안녕 영빈아! '뜻 가리기 암기' 버튼을 누르면 설명이 블러 처리돼. 카드를 클릭해서 스스로 떠올렸는지 테스트해 봐!",
+      "시험 직전에는 '객체지향 4대 특징(추·캡·상·다)'이나 'Big-O 순서' 같은 암기 공식을 소리 내어 한 번씩 읽어보면 기억에 오래 남아!",
+      "과적합(Overfitting)이랑 정규화(Normalization)는 전공 시험 단골 손님이니까 꼭 '암기 완료' 체크해 두자!",
+      "공부가 잘 안될 땐 '미니 퀴즈' 탭에서 3문제만 가볍게 맞춰봐. 에이봇이 응원할게 파이팅!",
+      "상단에 있는 대괄호 [ ] 칸에 영빈이가 준비하는 자격증이나 시험 날짜를 채워 넣으면 나만의 완벽한 대시보드가 돼!"
+    ];
+
+    let currentCategory = 'ALL';
+    let currentMode = 'study';
+    let memorizedIds = JSON.parse(localStorage.getItem('yyb_memorized') || '[]');
+    let quizScore = 0;
+    let currentQuizWord = null;
+
+    function changeMascotTip() {
+      const box = document.getElementById('mascotText');
+      const randomTip = mascotTips[Math.floor(Math.random() * mascotTips.length)];
+      box.textContent = randomTip;
+    }
+
+    function pickRandomWord() {
+      const randomWord = wordsData[Math.floor(Math.random() * wordsData.length)];
+      const box = document.getElementById('mascotText');
+      box.innerHTML = `🎲 <strong>오늘의 추천 단어 [${randomWord.term}]</strong>: ${randomWord.easy_desc || randomWord.desc}`;
+    }
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWords();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      
+      const wordGrid = document.getElementById('wordGrid');
+      const quizContainer = document.getElementById('quizContainer');
+      const progressWrap = document.getElementById('progressWrap');
+
+      if (mode === 'study') {
+        document.getElementById('btnStudyMode').classList.add('active');
+        wordGrid.style.display = 'grid';
+        wordGrid.classList.remove('blind-mode');
+        quizContainer.classList.remove('active');
+        progressWrap.style.display = 'flex';
+      } else if (mode === 'blind') {
+        document.getElementById('btnBlindMode').classList.add('active');
+        wordGrid.style.display = 'grid';
+        wordGrid.classList.add('blind-mode');
+        quizContainer.classList.remove('active');
+        progressWrap.style.display = 'flex';
+        document.getElementById('mascotText').textContent = "뜻 가리기 모드 작동! 카드에 마우스를 올리거나 클릭하면 가려진 설명이 보여.";
+      } else if (mode === 'quiz') {
+        document.getElementById('btnQuizMode').classList.add('active');
+        wordGrid.style.display = 'none';
+        quizContainer.classList.add('active');
+        progressWrap.style.display = 'none';
+        nextQuiz();
+      }
+    }
+
+    function toggleMemorized(id, event) {
+      event.stopPropagation();
+      if (memorizedIds.includes(id)) {
+        memorizedIds = memorizedIds.filter(item => item !== id);
+      } else {
+        memorizedIds.push(id);
+      }
+      localStorage.setItem('yyb_memorized', JSON.stringify(memorizedIds));
+      renderWords();
+    }
+
+    function updateProgress() {
+      const total = wordsData.length;
+      const done = memorizedIds.length;
+      const percent = Math.round((done / total) * 100);
+      document.getElementById('progressFill').style.width = percent + '%';
+      document.getElementById('progressCount').textContent = `${done} / ${total} 완료 (${percent}%)`;
+    }
+
+    function renderWords() {
+      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+      const grid = document.getElementById('wordGrid');
+      grid.innerHTML = '';
+
+      const filtered = wordsData.filter(item => {
+        const matchCat = currentCategory === 'ALL' || item.category === currentCategory;
+        const matchKey = item.term.toLowerCase().includes(keyword) ||
+                         item.en.toLowerCase().includes(keyword) ||
+                         item.desc.toLowerCase().includes(keyword) ||
+                         item.mnemonic.toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:3rem; color:var(--text-sub);">검색 결과가 없습니다. 다른 키워드로 검색해 보세요!</div>`;
+        updateProgress();
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isDone = memorizedIds.includes(item.id);
+        const card = document.createElement('div');
+        card.className = `word-card ${isDone ? 'memorized' : ''}`;
+        card.onclick = () => card.classList.toggle('revealed');
+
+        card.innerHTML = `
+          <div>
+            <div class="card-header">
+              <span class="cat-badge">${item.category}</span>
+              <button class="check-btn" onclick="toggleMemorized(${item.id}, event)">
+                ${isDone ? '✅ 암기 완료' : '⬜ 암기 체크'}
+              </button>
+            </div>
+            <div class="term-title">${item.term}</div>
+            <div class="term-en">${item.en}</div>
+          </div>
+          <div class="term-body">
+            <p class="easy-desc">${item.desc}</p>
+            <div class="mnemonic-box">
+              <strong>💡 에이봇의 암기 비법</strong>
+              ${item.mnemonic}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function nextQuiz() {
+      const feedback = document.getElementById('quizFeedback');
+      feedback.textContent = '';
+
+      const shuffled = [...wordsData].sort(() => 0.5 - Math.random());
+      currentQuizWord = shuffled[0];
+      const options = shuffled.slice(0, 4).sort(() => 0.5 - Math.random());
+
+      document.getElementById('quizCategory').textContent = currentQuizWord.category;
+      document.getElementById('quizQuestion').textContent = `Q. "${currentQuizWord.desc}" 을(를) 뜻하는 용어는 무엇일까요?`;
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt.term;
+        btn.onclick = () => checkAnswer(opt.id, btn);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedId, btnElement) {
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('quizFeedback');
+      if (selectedId === currentQuizWord.id) {
+        btnElement.classList.add('correct');
+        quizScore += 10;
+        document.getElementById('quizScore').textContent = `점수: ${quizScore}점`;
+        feedback.style.color = '#059669';
+        feedback.textContent = `🎉 정답입니다! (${currentQuizWord.mnemonic})`;
+      } else {
+        btnElement.classList.add('wrong');
+        allBtns.forEach(b => {
+          if (b.textContent === currentQuizWord.term) b.classList.add('correct');
+        });
+        feedback.style.color = '#dc2626';
+        feedback.textContent = `😅 아쉽네요! 정답은 [${currentQuizWord.term}] 입니다.`;
+      }
+    }
+
+    // 초기 렌더링
+    renderWords();
+  </script>
+</body>
+</html>
